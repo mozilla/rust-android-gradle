@@ -301,10 +301,7 @@ open class RustAndroidPlugin : Plugin<Project> {
                 targetProperties = project.extensions.extraProperties.properties
                     .filterKeys { it.startsWith("RUST_ANDROID_GRADLE_TARGET_") }
                     .mapValues { it.value?.toString() ?: "" }
-                cargoExtension.exec?.let {
-                    logger.warn("rust-android-gradle: cargo.exec closure is not compatible with Gradle configuration cache")
-                    execClosure = it
-                }
+                execClosure = cargoExtension.exec
             }
 
             targetBuildTask.dependsOn(generateLinkerWrapper)

@@ -350,6 +350,24 @@ cargo {
 }
 ```
 
+To work with the Gradle configuration cache, the callback must not reference the `Project`, the build
+script or the `cargo` extension. Read those values into local variables inside the `cargo` block first:
+
+```kotlin
+cargo {
+    profile = "release"
+
+    val rootPath = rootProject.rootDir.absolutePath
+    val isRelease = profile == "release"
+    exec = { spec, _ ->
+        spec.environment("PROJECT_ROOT", rootPath)
+        if (isRelease) {
+            spec.environment("CARGO_PROFILE_RELEASE_LTO", "on")
+        }
+    }
+}
+```
+
 ## Specifying NDK toolchains
 
 The plugin uses prebuilt NDK toolchain binaries.
